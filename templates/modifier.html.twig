@@ -1,0 +1,47 @@
+{% extends "base.html.twig" %}
+{% block title %}Modifier un don{% endblock %}
+
+{% block body %}
+    <h4>Modifier un Don</h4>
+    <form action="/modifierDon" method="post" class="card p-4 shadow-sm bg-white">
+        <input type="hidden" name="id" value="{{ don.id }}" required>
+        <div class="mb-3">
+            <label class="form-label">Donateur :</label>
+            <select name="donateur" class="form-select" required>
+                {% for d in donateurs %}
+                    <option value="{{ d.id }}" {% if d.id == don.donateur.id %}selected{% endif %}>
+                        {{ d.nom }} {{ d.prenom }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Cause :</label>
+            <select name="cause" class="form-select" required>
+                {% for c in causes %}
+                    <option value="{{ c.id }}" {% if c.id == don.cause.id %}selected{% endif %}>
+                        {{ c.titreProjet }}
+                    </option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Montant (DH) :</label>
+            <input type="number" step="0.01" name="montant" class="form-control" value="{{ don.montant }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Date :</label>
+            <input type="date" name="date" class="form-control" value="{{ don.date|date('Y-m-d') }}" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mode de paiement :</label>
+            <select name="mode_paiement" class="form-select" required>
+                <option value="Carte Bancaire" {% if don.modePaiement == 'Carte Bancaire' %}selected{% endif %}>Carte Bancaire</option>
+                <option value="Virement" {% if don.modePaiement == 'Virement' %}selected{% endif %}>Virement</option>
+                <option value="Chèque" {% if don.modePaiement == 'Chèque' %}selected{% endif %}>Chèque</option>
+                <option value="Espèces" {% if don.modePaiement == 'Espèces' %}selected{% endif %}>Espèces</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-warning">Modifier</button>
+    </form>
+{% endblock %}

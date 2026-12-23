@@ -1,0 +1,25 @@
+{% extends "base.html.twig" %}
+{% block title %}Ajouter un donateur{% endblock %}
+
+{% block body %}
+    <h4>Ajouter un Donateur</h4>
+    <form action="/ajoutDonateur" method="post" class="card p-4 shadow-sm bg-white">
+        <div class="mb-3">
+            <label class="form-label">Nom :</label>
+            <input type="text" name="nom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Prénom :</label>
+            <input type="text" name="prenom" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Email :</label>
+            <input type="email" name="email" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Adresse :</label>
+            <input type="text" name="adresse" class="form-control" required>
+        </div>
+        <button type="submit" class="btn btn-primary">Enregistrer</button>
+    </form>
+{% endblock %}

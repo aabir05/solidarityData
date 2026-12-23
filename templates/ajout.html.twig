@@ -1,0 +1,42 @@
+{% extends "base.html.twig" %}
+{% block title %}Ajouter un don{% endblock %}
+
+{% block body %}
+    <h4>Ajouter un Don</h4>
+    <form action="/ajoutDon" method="post" class="card p-4 shadow-sm bg-white">
+        <div class="mb-3">
+            <label class="form-label">Donateur :</label>
+            <select name="donateur" class="form-select" required>
+                {% for d in donateurs %}
+                    <option value="{{ d.id }}">{{ d.nom }} {{ d.prenom }} ({{ d.email }})</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Cause :</label>
+            <select name="cause" class="form-select" required>
+                {% for c in causes %}
+                    <option value="{{ c.id }}">{{ c.titreProjet }}</option>
+                {% endfor %}
+            </select>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Montant (DH) :</label>
+            <input type="number" step="0.01" name="montant" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Date de réception :</label>
+            <input type="date" name="date" class="form-control" required>
+        </div>
+        <div class="mb-3">
+            <label class="form-label">Mode de paiement :</label>
+            <select name="mode_paiement" class="form-select" required>
+                <option value="Carte Bancaire">Carte Bancaire</option>
+                <option value="Virement">Virement</option>
+                <option value="Chèque">Chèque</option>
+                <option value="Espèces">Espèces</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-success">Valider</button>
+    </form>
+{% endblock %}
